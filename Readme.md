@@ -1,4 +1,4 @@
-# Rozvedka 5.0.4 — Локальная сборка / Local Build
+# Rozvedka 6.0.0 — Тестовая сборка для реверс-инжиниринга / Reverse Engineering Challenge Build
 
 [🇷🇺 Русский](#-русский) | [🇬🇧 English](#-english)
 
@@ -6,64 +6,70 @@
 
 ## 🇷🇺 Русский
 
-**Смысл софта:** парсинг с различных карт для вайбкодеров. Собирает потенциальных покупателей и выдает всю информацию по социальным сетям для связи, также можно подвязать свой ИИ по API. Программа уже имеет весь необходимый функционал — доделывать её смысла нет, поэтому дописывать или ломать более новые версии не вижу смысла.
+**Описание проекта и цель релиза:** Программное обеспечение **Rozvedka (версия 6.0.0)** представляет собой инструмент для автоматизированного сбора данных с картографических сервисов, анализа клиентской базы и интеграции языковых моделей по API. Данная сборка распространяется среди ограниченного круга участников в образовательных и исследовательских целях — для практики и оценки навыков реверс-инжиниринга (обратной разработки).
 
-### Как ставить:
-1. Ставим `Rozvedka-Setup-5.0.4.exe` (обычный установщик: *Далее -> Далее*).
-2. Запускаем `patch.bat` и ждем надписи **«готово»**.
-3. Программа откроется сама, в дальнейшем можно запускать с ярлыка.
+**Условия вознаграждения и публикация:**
+- За успешный анализ защитных механизмов и выполнение условий задания предусмотрено вознаграждение в размере **1 000 долларов США ($1 000)**.
+- В ближайшее время данная задача также будет официально продублирована на специализированной платформе **crackmes.one**.
 
-### Что делает патч:
-- Убирает вход и подписку.
-- Включает встроенный интерфейс (работает без их сайта).
-- Поиск работает через **OpenStreetMap**, ключи не нужны.
-- Если вставить свой ключ **Google Places** в настройках — появятся рейтинги и отзывы.
-- **2ГИС** и облако не трогает (они работают на стороне сервера).
+### Порядок установки и подготовки среды:
+1. Выполните установку базового дистрибутива `Rozvedka-Setup-6.0.0.exe`, следуя стандартным инструкциям мастера установки.
+2. Запустите исполняемый сценарий `patch.bat` и дождитесь системного уведомления о завершении процесса (**«готово»**).
+3. После завершения конфигурации приложение запустится автоматически. В дальнейшем запуск осуществляется через стандартный ярлык.
 
-### Что в папке:
-- `patcher.py` — патчит уже установленный `app-5.0.4.asar`.
-- `ready\app-5.0.4.asar` — готовый пропатченный файл (если не установлен Python).
-- `patch.bat` — автоматически выберет способ патчинга.
-- `restore.bat` — вернет оригинальный файл.
-- `start.bat` — просто запускает программу.
+### Спецификация тестовой конфигурации:
+- Отключена стандартная система авторизации и проверки подписки для локального тестирования.
+- Активирован встроенный пользовательский интерфейс, функционирующий автономно без обращения к внешнему веб-ресурсу.
+- Поисковый модуль переведен на работу с **OpenStreetMap** (использование API-ключей не требуется).
+- Предусмотрена возможность подключения пользовательского ключа **Google Places** в настройках для отображения рейтингов и отзывов.
+- Модули **2ГИС** и облачной синхронизации не затронуты, так как их логика обрабатывается на стороне сервера.
 
-### Требования и примечания:
-- **Python 3.8+** нужен только для работы `patcher.py`. Если Python не установлен, `patch.bat` сам возьмет готовый файл из папки `ready` — ничего дополнительно ставить не надо.
-- Если программа обновилась и файл изменился — патч может не встать. В таком случае запустите `restore.bat` и ждите обновления патча.
-- В комплекте предоставляю **все исходники (сурсы)** на доработку программы — вы можете полностью видеть всё, что находится внутри. Пользуйтесь!
+### Состав пакета:
+- `patcher.py` — скрипт для модификации установленного пакета `app-6.0.0.asar`.
+- `ready\app-6.0.0.asar` — предварительно подготовленный архив приложения (используется при отсутствии интерпретатора Python).
+- `patch.bat` — управляющий сценарий, автоматически определяющий оптимальный метод применения изменений.
+- `restore.bat` — сценарий для восстановления исходного состояния файлов.
+- `start.bat` — файл прямого запуска приложения.
 
-> *Вайбкод софт обязан быть бесплатным*  
-> **by [t.me/xomatroll](https://t.me)**
+### Технические требования и примечания:
+- Наличие **Python 3.8+** требуется исключительно для работы скрипта `patcher.py`. Если Python не установлен в системе, `patch.bat` автоматически применит готовую сборку из директории `ready` без необходимости установки дополнительного ПО.
+- В случае обновления приложения и изменения структуры целевых файлов корректная работа сценария не гарантируется. При возникновении конфликтов используйте `restore.bat` для отката изменений.
+- В состав релиза включены **исходные материалы** для детального изучения архитектуры и логики работы приложения.
+
+> **Контактная информация автора:** [t.me/xomatroll](https://t.me)
 
 ---
 
 ## 🇬🇧 English
 
-**About the software:** Map scraping tool for vibecoders. It collects potential leads/customers and provides all their social media contact details, with the ability to connect your own AI via API. The program already includes all the necessary features—there is no point in adding to it, so I see no reason to modify or crack newer versions.
+**Project Overview & Purpose:** **Rozvedka (version 6.0.0)** is a software solution designed for automated map data scraping, lead generation, and custom AI integration via API. This specific build has been distributed to a select group of participants for educational and research purposes—specifically to practice and evaluate reverse engineering skills.
 
-### How to install:
-1. Run `Rozvedka-Setup-5.0.4.exe` (standard installer: *Next -> Next*).
-2. Run `patch.bat` and wait for the **"done" ("готово")** message.
-3. The program will launch automatically; after that, you can use the desktop shortcut.
+**Bounty Terms & Publication:**
+- A reward of **$1,000 USD** is offered for successfully analyzing the protection mechanisms and completing the reverse engineering challenge.
+- This challenge will also be officially mirrored on **crackmes.one** in the near future.
 
-### What the patch does:
-- Removes login and subscription checks.
-- Enables the built-in interface (works independently without their website).
-- Search works via **OpenStreetMap** (no API keys required).
-- Adding your own **Google Places** API key in the settings enables ratings and reviews.
-- Does not touch **2GIS** or cloud features (those are server-side).
+### Deployment & Setup Instructions:
+1. Run `Rozvedka-Setup-6.0.0.exe` and follow the standard installation wizard instructions.
+2. Execute `patch.bat` and wait for the completion confirmation message (**"готово" / "done"**).
+3. The application will launch automatically upon completion; subsequent launches can be performed via the desktop shortcut.
 
-### Folder contents:
-- `patcher.py` — patches the already installed `app-5.0.4.asar`.
-- `ready\app-5.0.4.asar` — pre-patched file (used if Python is not installed).
-- `patch.bat` — automatically selects the patching method.
-- `restore.bat` — restores the original file.
-- `start.bat` — simply launches the application.
+### Test Environment Specifications:
+- Standard authentication and subscription verification checks are bypassed for local testing.
+- Enables the built-in user interface to operate autonomously without external server dependencies.
+- Search functionality operates via **OpenStreetMap** (no API keys required).
+- Supports integration of a personal **Google Places** API key in the settings to retrieve ratings and reviews.
+- **2GIS** and cloud synchronization modules remain unaffected, as their logic is processed server-side.
 
-### Requirements & Notes:
-- **Python 3.8+** is only required to run `patcher.py`. If you don't have Python, `patch.bat` will automatically use the pre-patched file from the `ready` folder—no extra installations needed.
-- If the app updates and the core file changes, the patch might not apply. In that case, run `restore.bat` and wait for a patch update.
-- **All source files** are included in the archive for further customization—you can inspect everything inside the program. Enjoy!
+### Package Contents:
+- `patcher.py` — script designed to modify the installed `app-6.0.0.asar` package.
+- `ready\app-6.0.0.asar` — pre-configured application archive (used if Python is not installed).
+- `patch.bat` — automated script that selects the appropriate configuration method.
+- `restore.bat` — utility script to revert files to their original state.
+- `start.bat` — direct application launch script.
 
-> *Vibecode software must be free*  
-> **by [t.me/xomatroll](https://t.me)**
+### Technical Requirements & Notes:
+- **Python 3.8+** is required solely for executing `patcher.py`. If Python is not installed on the host machine, `patch.bat` will automatically deploy the pre-built file from the `ready` directory without requiring additional dependencies.
+- If the application updates and target file structures change, compatibility is not guaranteed. In such cases, run `restore.bat` to revert the modifications.
+- **Source materials** are included in this package to facilitate a comprehensive analysis of the application's internal architecture.
+
+> **Author Contact:** [t.me/xomatroll](https://t.me)
